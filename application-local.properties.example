@@ -1,0 +1,5 @@
+# Copia este archivo como application-local.properties y completa los valores localmente.
+app.crypto.key=PEGA_AQUI_UNA_CLAVE_AES_256_EN_BASE64
+app.captcha.enabled=true
+app.captcha.site-key=PEGA_AQUI_SITE_KEY
+app.captcha.secret-key=PEGA_AQUI_SECRET_KEY

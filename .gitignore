@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+*.log
+*.err
+application-local.properties
+BOOT-INF/
+Informe_SegurTech_Rubrica_Seguridad.docx
+rendered_report/
