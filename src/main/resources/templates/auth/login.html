@@ -12,6 +12,7 @@
     <div class="brand"><span class="mark">S</span><span>SegurTech <small>Solutions · Banca segura</small></span></div>
     <h1>Bienvenido</h1>
     <p>Accede a tu bóveda financiera y gestiona tus transferencias.</p>
+    <div class="alert" th:if="${param.locked}">Tu cuenta ha sido bloqueada por intentos fallidos.</div>
     <div class="alert" th:if="${param.error}">Usuario o contraseña inválidos. Verifica tus datos.</div>
     <div class="secure">🔒 Conexión protegida y datos sensibles cifrados</div>
     <div class="secure" th:if="${param.registered}">Tu usuario fue creado. Ya puedes iniciar sesión.</div>

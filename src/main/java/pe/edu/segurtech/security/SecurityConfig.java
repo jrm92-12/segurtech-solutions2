@@ -79,6 +79,7 @@ public class SecurityConfig {
                     .failureHandler(
                         (request, response, exception) -> {
                           String username = request.getParameter("username");
+                          String[] destination = {"/login?error"};
                           users
                               .findByUsernameOrEmailIgnoreCase(
                                   username == null ? "" : username,
@@ -90,6 +91,7 @@ public class SecurityConfig {
                                     if (attempts >= 5) {
                                       user.setBlocked(true);
                                       user.setEstado("BLOQUEADA");
+                                      destination[0] = "/login?locked";
                                     }
                                     users.save(user);
                                     audit.record(
@@ -102,7 +104,7 @@ public class SecurityConfig {
                                         "WARN",
                                         request.getRemoteAddr());
                                   });
-                          response.sendRedirect("/login?error");
+                          response.sendRedirect(destination[0]);
                         })
                     .permitAll())
         .logout(
